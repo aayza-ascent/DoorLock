@@ -1,16 +1,17 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
  * @format
  */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  StatusBar,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import React from 'react';
+import RandomImageComponent from './src/RandomImageComponent';
+import DoorLockComponent from './src/DoorLockComponent';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -24,14 +25,13 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Door Lock Checke</Text>
+      </View>
+      <DoorLockComponent />
+      <RandomImageComponent folder={'cuteGraphic'} size={400} />
     </View>
   );
 }
@@ -39,6 +39,22 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center', // centers vertically
+    alignItems: 'center', // centers horizontally
+    backgroundColor: '#f2f2f2', // give background so you can see area
+  },
+  header: {
+    backgroundColor: '#F9F779', // give background so you can see area
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  headerText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    textAlign: 'center',
+    padding: 10,
   },
 });
 
