@@ -1,6 +1,3 @@
-/**
- * @format
- */
 import {
   StatusBar,
   StyleSheet,
@@ -9,13 +6,12 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import React from 'react';
+import React, { useState } from 'react';
 import RandomImageComponent from './src/RandomImageComponent';
 import DoorLockComponent from './src/DoorLockComponent';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
-
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
@@ -25,13 +21,21 @@ function App() {
 }
 
 function AppContent() {
+  const [lockTrigger, setLockTrigger] = useState(Date.now());
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerText}>Door Lock Checke</Text>
+        <Text style={styles.headerText}>🔑 Door Lock Checker!</Text>
       </View>
-      <DoorLockComponent />
-      <RandomImageComponent folder={'cuteGraphic'} size={400} />
+      <DoorLockComponent
+        onToggle={() => setLockTrigger(Date.now())} // changes trigger
+      />
+      <RandomImageComponent
+        folder="cuteGraphics"
+        size={350}
+        trigger={lockTrigger}
+      />
     </View>
   );
 }
@@ -39,22 +43,22 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center', // centers vertically
-    alignItems: 'center', // centers horizontally
-    backgroundColor: '#f2f2f2', // give background so you can see area
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    backgroundColor: '#f2f2f2',
+    paddingTop: 40,
   },
   header: {
-    backgroundColor: '#F9F779', // give background so you can see area
-    fontSize: 24,
-    fontWeight: 'bold',
     marginBottom: 20,
   },
   headerText: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-    padding: 10,
+    color: '#222',
+    backgroundColor: '#F9F779',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 12,
   },
 });
 

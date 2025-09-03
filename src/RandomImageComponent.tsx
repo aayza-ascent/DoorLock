@@ -1,20 +1,19 @@
-import React, { useState } from 'react';
-import { Image, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Image, StyleSheet } from 'react-native';
 import { cuteGraphics } from './image_paths';
 
 const imageFolders: Record<string, any[]> = {
   cuteGraphics,
-  // you can add more folders later
 };
 
 export default function RandomImageComponent({
   folder = 'cuteGraphics',
   size = 500,
-  onPress,
+  trigger,
 }: {
-  folder: string;
+  folder?: string;
   size?: number;
-  onPress?: (newImage: any) => void;
+  trigger: any; // changes whenever lock toggles
 }) {
   const [currentImage, setCurrentImage] = useState(() =>
     getRandomImage(folder),
@@ -26,20 +25,16 @@ export default function RandomImageComponent({
     return images[randomIndex];
   }
 
-  function handlePress() {
-    const newImage = getRandomImage(folder);
-    setCurrentImage(newImage);
-    console.log(newImage);
-    if (onPress) onPress(newImage);
-  }
+  useEffect(() => {
+    // whenever trigger changes → pick new random image
+    setCurrentImage(getRandomImage(folder));
+  }, [folder, trigger]);
 
   return (
-    <TouchableOpacity onPress={handlePress}>
-      <Image
-        source={currentImage}
-        style={[styles.image, { width: size, height: size }]}
-      />
-    </TouchableOpacity>
+    <Image
+      source={currentImage}
+      style={[styles.image, { width: size, height: size }]}
+    />
   );
 }
 

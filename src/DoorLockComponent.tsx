@@ -7,7 +7,13 @@ export const padlocks = {
   unlockedPadlock: require('../imgs/padlock/unlocked-padlock.png'),
 };
 
-export default function DoorLockComponent({ size = 200 }: { size?: number }) {
+export default function DoorLockComponent({
+  size = 200,
+  onToggle,
+}: {
+  size?: number;
+  onToggle?: (newState: boolean) => void;
+}) {
   const [isDoorLocked, setIsDoorLocked] = useState(true);
   const [updatedLockTime, setUpdatedLockTime] = useState('');
 
@@ -37,15 +43,17 @@ export default function DoorLockComponent({ size = 200 }: { size?: number }) {
     } catch (e) {
       console.warn('Failed to save lock state:', e);
     }
+
+    if (onToggle) onToggle(newState); // notify parent
   }
 
   return (
     <TouchableOpacity onPress={handlePress}>
-      <View style={styles.view}>
-        <Text>
+      <View style={styles.card}>
+        <Text style={styles.statusText}>
           {isDoorLocked
-            ? `Locked up all good! Last locked: ${updatedLockTime}`
-            : `Press here to unlock! Last unlocked: ${updatedLockTime}`}
+            ? `🔒 Locked at: ${updatedLockTime}`
+            : `🔓 Unlocked at: ${updatedLockTime}`}
         </Text>
         <Image
           source={
@@ -59,12 +67,24 @@ export default function DoorLockComponent({ size = 200 }: { size?: number }) {
 }
 
 const styles = StyleSheet.create({
-  view: {
-    justifyContent: 'center',
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 20,
+    margin: 10,
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  statusText: {
+    fontSize: 16,
+    fontWeight: '500',
+    marginBottom: 12,
   },
   image: {
     resizeMode: 'contain',
-    margin: 10,
   },
 });
